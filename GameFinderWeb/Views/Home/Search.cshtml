@@ -1,0 +1,41 @@
+﻿@model List<GameFinderWeb.Models.Game>
+
+<div class="container">
+
+    <h1 class="mt-4 mb-4">
+        🎮 Resultados
+    </h1>
+
+    <div class="container-games">
+
+        @foreach (var game in Model)
+        {
+            <a asp-controller="Home"
+            asp-action="Details"
+            asp-route-id="@game.id"
+            class="game-card">
+
+                <img src="@game.background_image" />
+
+                <div class="game-info">
+
+                    <h3>@game.name</h3>
+
+                    <p class="rating">
+                        ⭐ @game.rating
+                    </p>
+
+                    <p class="release">
+                        📅 @game.released
+                    </p>
+
+                </div>
+
+
+            </a>
+            
+        }
+
+    </div>
+
+</div>

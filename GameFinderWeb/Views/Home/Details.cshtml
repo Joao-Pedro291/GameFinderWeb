@@ -1,0 +1,61 @@
+﻿@model GameFinderWeb.Models.Game
+
+<div class="container mt-5">
+
+    <a asp-action="Index" class="btn-back">
+        ← Voltar para pesquisa
+    </a>
+
+    <div class="game-details">
+
+        <img src="@Model.background_image" />
+
+        <h1>@Model.name</h1>
+
+        <div class="details-infos">
+
+            <span class="badge-rating">
+                ⭐ @Model.rating
+            </span>
+
+            <span class="badge-release">
+                📅 @Model.released
+            </span>
+
+        </div>
+
+        <h3>Gêneros</h3>
+
+        <div class="badges">
+
+            @foreach (var genre in Model.genres)
+            {
+                <span class="genre-badge">
+                    @genre.name
+                </span>
+            }
+
+        </div>
+
+        <h3 class="mt-4">Plataformas</h3>
+
+        <div class="badges">
+
+            @foreach (var platform in Model.platforms)
+            {
+                <span class="platform-badge">
+                    @platform.platform.name
+                </span>
+            }
+
+        </div>
+
+        <h3 class="mt-4">Descrição</h3>
+
+        <p>
+            @Model.description_raw
+        </p>
+
+    </div>
+
+</div>
