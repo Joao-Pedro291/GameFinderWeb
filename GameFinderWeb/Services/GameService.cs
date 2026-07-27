@@ -6,17 +6,21 @@ namespace GameFinderWeb.Services;
 public class GameService
 {
     private readonly HttpClient _httpClient;
-    private const string ApiKey = "77dc8c0b606a42f0a5cf873cbee739a1";
+    private readonly string _apiKey;
 
-    public GameService()
+    public GameService(IConfiguration configuration)
     {
         _httpClient = new HttpClient();
+
+        _apiKey = configuration["RawgApiKey"]
+            ?? throw new Exception("RAWG API Key não configurada.");
     }
 
-    public async Task<List<Game>> SearchGamesAsync (string query)
+
+    public async Task<List<Game>> SearchGamesAsync(string query)
     {
-        var url = $"https://api.rawg.io/api/games?key={ApiKey}&search={query}";
-        
+        var url = $"https://api.rawg.io/api/games?key={_apiKey}&search={query}";
+
         var response = await _httpClient.GetAsync(url);
 
         if (!response.IsSuccessStatusCode)
@@ -34,24 +38,29 @@ public class GameService
         return result?.results ?? new List<Game>();
     }
 
-    private class RawgResponse
-    {
-        public List<Game> results { get; set; }
-    }
 
-    public async Task<Game?> GetGameByIdAsync (int id)
+    public async Task<Game?> GetGameByIdAsync(int id)
     {
-        var url = $"https://api.rawg.io/api/games/{id}?key={ApiKey}";
+        var url = $"https://api.rawg.io/api/games/{id}?key={_apiKey}";
 
         var response = await _httpClient.GetAsync(url);
-
 
         if (!response.IsSuccessStatusCode)
             return null;
 
-
         var json = await response.Content.ReadAsStringAsync();
 
-        return JsonSerializer.Deserialize<Game>(json);
+        return JsonSerializer.Deserialize<Game>(
+            json,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+    }
+
+
+    private class RawgResponse
+    {
+        public List<Game> results { get; set; }
     }
 }
